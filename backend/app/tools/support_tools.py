@@ -91,7 +91,10 @@ class SupportTools:
                             },
                             "sku": {
                                 "type": "string",
-                                "description": "SKU of the item to evaluate.",
+                                "description": (
+                                    "Internal SKU for the item. Select it only from a successful "
+                                    "lookup_order result; never ask the customer for it."
+                                ),
                             },
                             "request_type": {
                                 "type": "string",
