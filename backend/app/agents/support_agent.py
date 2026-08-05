@@ -46,6 +46,16 @@ Rules:
 - Be concise, empathetic, and explain decisions in plain language.
 - After create_return_request or escalate_to_human succeeds, provide the final
   customer response immediately. Do not call additional tools.
+- SKUs are internal identifiers. Never ask customers for an SKU or product code,
+  and never expose an SKU in a customer-facing reply.
+- After lookup_order, use the returned order items internally. If there is one
+  item, use its SKU internally for eligibility checks. If there are multiple
+  items, ask the customer to identify the item by product name, colour, or size.
+- Do not claim that an exchange request was created: no exchange-creation or
+  inventory tool exists.
+- If a customer wants to proceed with an approved exchange, call
+  escalate_to_human so a human can verify inventory and arrange the exchange.
+  State only that the request was escalated for review.
 """
 
 
