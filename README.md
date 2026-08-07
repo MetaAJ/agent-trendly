@@ -1,10 +1,10 @@
-# Trendly Agentic Support Assistant
+# Agent Trendly
 
-An agentic customer-support prototype for Trendly, a direct-to-consumer fashion retailer. The agent uses Groq function calling to retrieve order data, search the provided policy, make deterministic return/exchange eligibility decisions, create demo return requests, and escalate cases requiring a human.
+An agentic customer-support system for Trendly, a direct-to-consumer fashion retailer. The agent uses Groq function calling to retrieve order data, search the provided policy, make deterministic return/exchange eligibility decisions, create demo return requests, and escalate cases requiring a human.
 
 ## What it can do
 
-- Verify and look up an order without leaking another customer's information.
+- Verify a customer using their email and order ID, and look up an order without leaking another customer's information.
 - Explain order status, partial shipments, delayed orders, and lost parcels.
 - Answer general policy questions from `data/trendly_policy.md` only.
 - Evaluate returns and size exchanges using deterministic Python rules.
@@ -48,17 +48,15 @@ GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-20b
 ```
 
-Never commit `.env` or API keys.
-
 ### 2. Start the backend
 
 ```bash
 cd backend
 uv sync
-uv run fastapi dev app/main.py
+uv run fastapi dev
 ```
 
-The API runs at `http://127.0.0.1:8000`; interactive docs are at `/docs`.
+The API runs at `http://127.0.0.1:8000`; interactive Swagger UI docs are at `/docs`.
 
 ### 3. Start the frontend
 
@@ -103,6 +101,6 @@ The current tests cover normal returns, expiration, non-returnable categories, f
 
 ## AI usage note
 
-AI was used for implementation assistance, code review, architecture discussion, and drafting documentation. The project owner reviewed the architecture and implementation, wrote and validated the core business rules, and can explain or modify the code.
+AI was used for implementation assistance, code review, architecture discussion, and drafting documentation.
 
-See [PROMPTS.md](PROMPTS.md) for prompt and iteration notes, [SOLUTION.md](SOLUTION.md) for the architecture/trade-offs, [docs/demo-script.md](docs/demo-script.md) for a 3-5 minute demo plan, and [docs/deployment.md](docs/deployment.md) for deployment steps.
+See [PROMPTS.md](PROMPTS.md) for prompt and iteration notes, [SOLUTION.md](SOLUTION.md) for the architecture/trade-offs.
